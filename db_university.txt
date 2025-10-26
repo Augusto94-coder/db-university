@@ -1,0 +1,75 @@
+db_university:
+
+TABLES
+
+DEPARTMENTS:
+
+dept_id                 PK
+name                    
+
+
+DEGREE_COURSES:
+
+degree_id               PK 
+dept_id                 FK -> DEPARTMENTS
+name:                   nome del programma di laurea (Informatica e Comunicazione Digitale, ITPS, etc.)
+level:                  livello della laurea (triennale, magistrale, ciclo unico)
+total_credits           CFU totali del corso (180 CFU per triennale, 120 per magistrale, 300/360 ciclo   	                unico)
+
+
+COURSES 
+
+course_id               PK
+degree_id		FK -> DEGREE_COURSES
+course_code             codice del corso (es. INF/01, MAT/05, FIS/01)
+course_name             nome del corso (es: Algoritmi e Strutture Dati, Analisi Matematica, Fisica)
+credits                 CFU del singolo corso, variano per materia.
+year_course             anno del corso. Da 1 a 3 per i corsi del corso di laurea triennale; da 1 a 5/6 				ciclo unico, da 1 a 2 per magistrale.
+
+
+EXAM_SESSION
+
+exam_id                 PK
+course_id		FK -> COURSES
+start_datetime          data di inizio e ora della sessione
+end_datetime            data di fine e ora della sessione
+session_name            periodo di sessione (primaverile, estivo, invernale)
+session_number          numero di esami all'interno della sessione (max 4 per quella invernale, max 3 per 			quella estiva, max 1 per primaverile)
+session_room            stanza dell'esame
+notes                   varie ed eventuali note in aggiunta all'esame (anticipazione/posticipazione 				orario)
+
+
+EXAM_REGISTRATION       istanza di registrazione di un utente ad un dato esame, di una certa sessione, 				risultato, voto
+
+student_id		FK-> STUDENTS
+exam_id			FK -> EXAM_SESSIONS   formano la PK
+registration_time       orario e data di registrazione
+status                  stato della registrazione (es. "registrato", "ritirato", "in attesa di 				risultato", "bocciato")
+grade                   voto ottenuto (da 0 a 31, in trentesimi)
+passed                  esame passato/non passato
+recorded_at 		data in cui l'esito dell'esame è stato registrato 
+
+
+STUDENTS
+
+student_id              PK
+degree_program_id	FK -> DEGREE_COURSES
+first_name
+last_name
+institutional_email
+enrollment_year
+
+
+TEACHERS 
+
+teacher_id
+first_name
+last_name
+institutional_email
+
+
+La relazione C-T si trasforma in una tabella, dato che esiste una relazione molti a molti tra TEACHERS e COURSES, con i seguenti attributi:
+
+course_id		FK -> COURSES
+teacher_id 		FK -> TEACHERS  insieme formano la chiave primaria
+role			ruolo all'interno del corso ("docente principale", "assistente")
