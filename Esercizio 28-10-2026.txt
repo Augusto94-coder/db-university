@@ -1,0 +1,58 @@
+-- QUERY 1 
+
+SELECT * 
+FROM students s
+JOIN degrees d ON s.degree_id = d.id
+WHERE d.name = 'Corso di Laurea in Economia';
+
+-- QUERY 2 
+
+SELECT *
+FROM degrees d 
+JOIN departments de ON d.department_id = de.id
+WHERE de.name = 'Dipartimento di Neuroscienze' AND d.level = 'Magistrale';
+
+-- QUERY 3 
+
+SELECT * 
+FROM courses c
+JOIN course_teacher ct ON c.id=ct.course_id
+JOIN teachers t ON ct.teacher_id = t.id
+WHERE t.id = 44;
+
+-- QUERY 4 
+
+SELECT * 
+FROM students s 
+JOIN degrees d ON s.degree_id=d.id
+JOIN departments de ON d.department_id = de.id
+ORDER BY s.name,s.surname;
+
+-- QUERY 5 
+
+SELECT *
+FROM degrees d
+JOIN courses c ON d.id=c.degree_id
+JOIN course_teacher ct ON c.id = ct.course_id
+JOIN teachers t ON ct.teacher_id = t.id;
+
+-- QUERY 6
+
+SELECT DISTINCT t.name, t.surname 
+FROM teachers t 
+JOIN course_teacher ct ON t.id=ct.teacher_id
+JOIN courses c ON ct.course_id=c.id
+JOIN degrees d ON c.degree_id = d.id
+JOIN departments de ON d.department_id = de.id
+WHERE de.name = 'Dipartimento di Matematica';
+
+-- QUERY BONUS 
+
+SELECT s.id AS student_id, s.name, s.surname, c.name AS course_name, COUNT(es.exam_id) AS numero_tentativi, MAX(es.vote) AS voto_massimo
+FROM exam_student es
+JOIN students s ON es.student_id = s.id
+JOIN exams e ON es.exam_id = e.id
+JOIN courses c ON e.course_id = c.id
+WHERE es.vote >= 18
+GROUP BY s.id, c.id
+ORDER BY s.surname, s.name, c.name;
