@@ -55,4 +55,14 @@ JOIN exams e ON es.exam_id = e.id
 JOIN courses c ON e.course_id = c.id
 WHERE es.vote >= 18
 GROUP BY s.id, c.id
+
+ORDER BY s.surname, s.name, c.name;
+
+SELECT s.id AS student_id, s.name, s.surname, c.name AS course_name, COUNT(es.exam_id) AS numero_tentativi, MAX(es.vote) AS voto_massimo
+FROM exam_student es
+JOIN students s ON es.student_id = s.id
+JOIN exams e ON es.exam_id = e.id
+JOIN courses c ON e.course_id = c.id
+GROUP BY s.id, c.id
+HAVING voto_massimo >= 18
 ORDER BY s.surname, s.name, c.name;
